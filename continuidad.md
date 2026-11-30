@@ -7,6 +7,19 @@ los triages (`privado/triage/`), el diseño del agente (`privado/docs/`) y los r
 
 La historia completa hasta el 31-oct-2026 está en `privado/continuidad.md`. Entradas de la más nueva a la más vieja.
 
+## 2026-11-30 — sin cambios de código
+
+### Hecho
+- Corrida del 30-11 con 429 en Compra Ágil (relanzamiento manual pendiente de Sergio con `gh workflow run
+  scanner.yml`). Mercado Público respondió 403.18 en todas las fichas entre ~16:00 y ~16:20 (caída del portal, no del
+  radar).
+
+### Pendiente
+- Lo de la entrada del 27-11 sigue igual.
+
+### Estado del repo
+`main` sin cambios de código; solo esta entrada. `.netlify/` sin seguimiento (otra sesión), sin tocar.
+
 ## 2026-11-27 — CNA migró a WordPress: la fuente lee wp-json
 
 ### Hecho
