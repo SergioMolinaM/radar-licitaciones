@@ -7,6 +7,27 @@ los triages (`privado/triage/`), el diseño del agente (`privado/docs/`) y los r
 
 La historia completa hasta el 31-oct-2026 está en `privado/continuidad.md`. Entradas de la más nueva a la más vieja.
 
+## 2026-12-02 — sin cambios de código
+
+### Hecho
+- Corrida del 02-12 (correo 07:30): Compra Ágil cortada por 429 tras 131 solicitudes (Retry-After None); 403 ítems
+  (Compra Ágil 81, Mercado Público 3, por palabra suelta 319); «investigación social» truncada en 250. Triage en
+  `privado/`.
+- Formulario de Compra Ágil: la pestaña se recarga sola cada pocos minutos y cambia de tabId; los campos se pierden y
+  los adjuntos reaparecen duplicados (se eliminan con JS sobre «Eliminar»). Llenar todo en una sola tanda justo antes
+  del envío. La URL `cotizacion-publicada?quote=` abierta directa muestra «Sin información»: el envío se comprueba en
+  `resumen-cotizacion/<código>` («Cotización enviada», fecha y monto).
+- Guardias: `python -c` con caracteres no ASCII vuelve a fallar cerrado (UnicodeEncodeError); usar un .py.
+- El clasificador de permisos bloqueó la extracción con pdf.js de bases de licitación en la página (subagente); no se
+  rodeó.
+
+### Pendiente
+- Relanzar por el 429 si Sergio lo pide (`gh workflow run scanner.yml`).
+- Lo de las entradas anteriores sigue (sombra, textos viejos, `fecha_cierre`, CSV de costos).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código. `.netlify/` sin seguimiento (otra sesión), sin tocar.
+
 ## 2026-11-30 — sin cambios de código
 
 ### Hecho
