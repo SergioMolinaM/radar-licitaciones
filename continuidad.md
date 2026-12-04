@@ -7,6 +7,21 @@ los triages (`privado/triage/`), el diseño del agente (`privado/docs/`) y los r
 
 La historia completa hasta el 31-oct-2026 está en `privado/continuidad.md`. Entradas de la más nueva a la más vieja.
 
+## 2026-12-04 (sesión del radar) — sin cambios de código
+
+### Hecho
+- Triage del correo del 04-12 y ofertas: todo en `privado/continuidad.md`. Este repo no se tocó.
+- Medido en el buscador web de Compra Ágil (`buscador.mercadopublico.cl/ficha?code=`): la ficha pública muestra
+  proveedor seleccionado, montos de todas las cotizaciones y la justificación; tarda 15-25 s en cargar y, tras
+  ~8 fichas seguidas, dejó de devolver contenido (página vacía, sin error visible). Útil para precios de referencia;
+  no se insistió.
+
+### Pendiente
+- Lo de la entrada siguiente (ChileCompra noticias desde GitHub el 07-12).
+
+### Estado del repo
+`main` sin cambios de código; `.netlify/` sin seguimiento (de otra sesión, no tocar).
+
 ## 2026-12-04 (sesión raíz) — ChileCompra noticias: dominio nuevo chilecompra.gob.cl
 
 ### Hecho
