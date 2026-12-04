@@ -7,6 +7,26 @@ los triages (`privado/triage/`), el diseño del agente (`privado/docs/`) y los r
 
 La historia completa hasta el 31-oct-2026 está en `privado/continuidad.md`. Entradas de la más nueva a la más vieja.
 
+## 2026-12-04 (sesión raíz) — ChileCompra noticias: dominio nuevo chilecompra.gob.cl
+
+### Hecho
+- Corridas en rojo del 03-12 (12:00, 14:35, 15:52 UTC) y del 04-12 (12:00 UTC, exit 3): «ChileCompra noticias»
+  da 403 en `https://www.chilecompra.cl/wp-json/wp/v2/posts` (el error cita la URL vieja: el 403 es antes de
+  cualquier redirección). El 01 y 02-12 leía bien (1 nota); esos días el rojo era el 429 de Compra Ágil. El 04-12 el
+  correo salió igual (535 ítems) y el state se guardó (8508e40).
+- Medido desde Chile el 04-12: chilecompra.cl responde 301 (CloudFront) a `https://www.chilecompra.gob.cl/...`, que
+  da 200 JSON también con agente python-requests; mismo WordPress (id 57742 del 04-12 sigue la serie).
+- `src/sources/chilecompra.py`: `API` → chilecompra.gob.cl; rótulo del correo en `notifier.py`. `python -m unittest
+  discover -s tests -t .`: 64 OK. Los fixtures y la prueba de enlaces quedan con chilecompra.cl (datos del 17-10).
+
+### Pendiente
+- **No verificado desde GitHub**: la próxima corrida (lunes 07-12, 09:00) dirá si el dominio nuevo responde a los
+  runners. Si sigue 403, es un bloqueo a IP de centro de datos y hay que buscar otra vía (RSS, o leerlo desde el sandbox).
+- Lo de las entradas anteriores sigue.
+
+### Estado del repo
+`main` con el cambio de URL y esta entrada.
+
 ## 2026-12-03 — sin cambios de código; arreglo de `leer_bases.py` y su guardia
 
 ### Hecho

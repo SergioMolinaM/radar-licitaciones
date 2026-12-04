@@ -25,7 +25,11 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-API = "https://www.chilecompra.cl/wp-json/wp/v2/posts"
+# 04-12-2026: chilecompra.cl redirige con 301 a chilecompra.gob.cl (medido desde Chile). Desde los
+# runners de GitHub la dirección vieja da 403 sin redirigir (el error cita la URL vieja; corridas del
+# 03 y 04-12). Que la nueva responda desde GitHub se comprueba en la próxima corrida. Mismo WordPress:
+# los id de las notas siguen la serie.
+API = "https://www.chilecompra.gob.cl/wp-json/wp/v2/posts"
 CAMPOS = "id,date,date_gmt,link,title,content,categories"
 POR_PAGINA = 50
 MAX_PAGINAS = 5
