@@ -7,6 +7,26 @@ los triages (`privado/triage/`), el diseño del agente (`privado/docs/`) y los r
 
 La historia completa hasta el 31-oct-2026 está en `privado/continuidad.md`. Entradas de la más nueva a la más vieja.
 
+## 2026-12-03 — sin cambios de código; arreglo de `leer_bases.py` y su guardia
+
+### Hecho
+- Corridas del 03-12 (workflow_dispatch 14:35 y 15:52 UTC): exit por 429 de Compra Ágil; lo publicado desde el 02-12
+  14:13 UTC queda para la próxima corrida. Triage en `privado/`.
+- `~/.claude/scripts/leer_bases.py` y `~/.claude/hooks/guard-bases-leidas.py` saltan las carpetas `_lectura` al
+  recorrer las bases: la salida de una lectura anterior (la del triage) se tomaba como base y su `manifiesto.json`
+  bloqueaba toda oferta cuyo código tuviera triage leído. Guardia cambiado con autorización de Sergio; arnés
+  `test-guard-bases-leidas.py` con dos casos nuevos (`_lectura` no cuenta; documento nuevo en subcarpeta sigue
+  bloqueando): 90 OK, 0 fallas.
+- Guardias: `python -c` con letras con tilde vuelve a fallar cerrado (UnicodeEncodeError); se usan .py.
+- Formulario de Compra Ágil: la fecha de vigencia se edita por segmentos y no acepta texto tecleado; se cambia el mes
+  con la flecha arriba. El envío puede fallar con «problemas para realizar el envio de información» (03-12 ~20:00).
+
+### Pendiente
+- Lo de las entradas anteriores sigue (sombra, textos viejos, `fecha_cierre`, CSV de costos, relanzar tras 429).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código. `.netlify/` sin seguimiento (otra sesión), sin tocar.
+
 ## 2026-12-02 — sin cambios de código
 
 ### Hecho
