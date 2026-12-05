@@ -750,3 +750,24 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con la sonda y esta entrada.
+
+## 2026-12-05 (radar, sábado, tarde) — sección «Cierra hoy, servicios» en el correo
+
+### Hecho
+- `src/notifier.py`: `_fecha_cierre` (formatos reales: Mercado Público `AAAA-MM-DDTHH:MM:SS`, Compra Ágil
+  `AAAA-MM-DD HH:MM`, PNUD `AAAA-MM-DD`, ChileCompra `dd/mm/aaaa[ HH:MM]`, más `fromisoformat` de respaldo) y
+  `_render_cierra_hoy`: bloque arriba de las tablas con lo que cierra el día en hora de Chile, ordenado por hora; sin
+  empleos PNUD; lo de palabra suelta solo como conteo. Nota visible: en Compra Ágil la fecha de la API puede diferir
+  de la ficha (pendiente técnico del 03-11).
+- `tests/test_notifier_cierra_hoy.py` (7 tests). Suite: 71 OK.
+- Verificador: FALLA (127 de 278 ítems del correo del 02-11 entraban, 87 de palabra suelta; test con formato de
+  Compra Ágil inventado) y luego PASA (40 filas ordenadas, conteo de 87).
+
+### Pendiente
+- Ver la sección en el primer correo real (lun 07-12 09:00).
+- Cierre de Compra Ágil según la API contra la ficha (desde el 03-11): medirlo en una muestra.
+- Sin escape HTML de título y enlace en todo `render_html` (anterior a este cambio; ChileCompra ya escapa el título).
+- Lo de la entrada anterior (sonda ChileCompra) sigue.
+
+### Estado del repo
+`main`; este cambio y esta entrada en un commit propio.

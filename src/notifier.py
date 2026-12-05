@@ -11,6 +11,7 @@ from html import escape
 import requests
 
 from .config import FUENTE_PALABRA_SUELTA
+from .sources.undp_empleos import CHILE_TZ, FUENTE as FUENTE_EMPLEOS
 
 logger = logging.getLogger(__name__)
 
@@ -36,8 +37,62 @@ def _render_aviso_caidas(caidas, parciales=()) -> str:
     return html
 
 
-def render_html(items: list[dict], caidas=(), parciales=()) -> str:
+_FORMATOS_CIERRE = ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%d/%m/%Y %H:%M", "%d/%m/%Y")
+
+
+def _fecha_cierre(texto):
+    """Cierre tal como lo entregan las fuentes, como datetime sin zona (hora de Chile): Mercado Público
+    «2026-12-05T15:00:00», Compra Ágil «2026-12-05 15:00», PNUD «2026-12-05», ChileCompra «05/12/2026 15:00»
+    o «05/12/2026». None si no se reconoce («no indicado en la nota») o no viene."""
+    texto = str(texto or "").strip().rstrip("Z")
+    for fmt in _FORMATOS_CIERRE:
+        try:
+            return datetime.strptime(texto, fmt)
+        except ValueError:
+            pass
+    try:  # otras variantes ISO («…T15:00», «…T15:00:00.000», con zona): se deja la hora local que traen
+        return datetime.fromisoformat(texto).replace(tzinfo=None)
+    except ValueError:
+        return None
+
+
+def _render_cierra_hoy(items: list[dict], hoy) -> str:
+    """«Cierra hoy, servicios»: lo que vence el mismo día va arriba, ordenado por hora, para no
+    buscarlo en la tabla. Fuera los empleos PNUD para personas (no son ofertas de la SpA) y lo que
+    Compra Ágil trajo por palabra suelta (ruido: 87 de 191 el 02-11), que solo se cuenta."""
+    def cierra_hoy(it):
+        f = _fecha_cierre(it.get("fecha_cierre"))
+        return f is not None and f.date() == hoy
+
+    de_hoy = [it for it in items if it.get("fuente") != FUENTE_EMPLEOS and cierra_hoy(it)]
+    servicios = [it for it in de_hoy if it.get("fuente") != FUENTE_PALABRA_SUELTA]
+    sueltas = len(de_hoy) - len(servicios)
+    if not servicios and not sueltas:
+        return ""
+    filas = "".join(
+        f'<li style="margin:0 0 6px;"><a href="{it["link"]}" style="color:#0a4d8c;text-decoration:none;'
+        f'font-weight:600;">{it["titulo"]}</a> <span style="color:#666;font-size:12px;">· '
+        f'<code>{it["codigo"]}</code> · Cierre: {it["fecha_cierre"]} · {it["fuente"]}</span></li>'
+        for it in sorted(servicios, key=lambda x: _fecha_cierre(x.get("fecha_cierre")))
+    )
+    extra = (f'<p style="margin:8px 0 0;font-size:12px;color:#666;">{"Además, " if servicios else ""}'
+             f'{sueltas} con cierre hoy en '
+             f'«{FUENTE_PALABRA_SUELTA}», al final del correo.</p>') if sueltas else ""
+    lista = (f'<h2 style="color:#c62828;font-size:16px;margin:0 0 8px;">Cierra hoy, servicios ({len(servicios)})</h2>'
+             f'<ul style="margin:0;padding-left:18px;font-size:13px;">{filas}</ul>') if servicios else ""
+    return f"""
+        <div style="border:1px solid #c62828;padding:10px 14px;margin:0 0 16px;">
+            {lista}{extra}
+            <p style="margin:8px 0 0;font-size:11px;color:#999;">Cierre según cada fuente. En Compra Ágil, la fecha
+            de la API puede diferir de la ficha: se confirma en la ficha antes de descartar por fecha.</p>
+        </div>
+    """
+
+
+def render_html(items: list[dict], caidas=(), parciales=(), hoy=None) -> str:
     """Construye el cuerpo HTML del correo, agrupado por fuente."""
+    if hoy is None:
+        hoy = datetime.now(CHILE_TZ).date()
     fecha = datetime.now().strftime("%d/%m/%Y")
     por_fuente: dict[str, list[dict]] = {}
     for it in items:
@@ -84,6 +139,7 @@ def render_html(items: list[dict], caidas=(), parciales=()) -> str:
             {fecha} · {len(items)} nueva{'s' if len(items) != 1 else ''} oportunidad{'es' if len(items) != 1 else ''}
         </p>
         {_render_aviso_caidas(caidas, parciales)}
+        {_render_cierra_hoy(items, hoy)}
         {''.join(bloques_html)}
         <hr style="border:none;border-top:1px solid #eee;margin:32px 0 12px;">
         <p style="color:#999;font-size:11px;">
