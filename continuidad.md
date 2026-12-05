@@ -743,13 +743,17 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 - `src/probe_compra_agil.py --chilecompra` (sin ticket): código, tiempo y cabeceras de la API, `/feed/` y portada con
   dos juegos de cabeceras, más la IP de salida. 68 tests OK; probada en local.
 
+- Sonda en Actions (run 47553498739): API, `/feed/` y portada dan **403 desde el runner con ambas cabeceras**
+  («Server: CloudFront», «X-Cache: Error from cloudfront», ~0,1 s). Es un bloqueo en el borde por origen; no se arregla
+  con cabeceras. (Un primer dispatch, run 47553421361, corrió sobre el main remoto sin la sonda y se canceló.)
+
 ### Pendiente
-- Leer la sonda en Actions. Si el runner da 403 con todo, la fuente necesita otro origen (decide Sergio con las
-  opciones medidas).
+- ChileCompra noticias: decisión de Sergio. Recomendado: un runner autoalojado en el sandbox Lenovo (Chile) solo para
+  esa fuente, sin costo; si el equipo está apagado, el correo sale igual sin esa sección.
 - Lo de la entrada del 31-10 sigue.
 
 ### Estado del repo
-`main` con la sonda y esta entrada.
+`main` con la sonda (`2ada435`, merge `82ef3f4`) y esta entrada.
 
 ## 2026-12-05 (radar, sábado, tarde) — sección «Cierra hoy, servicios» en el correo
 
