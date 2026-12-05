@@ -727,3 +727,6 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Pendiente (técnico)
 - Lo de la entrada del 31-10 sigue.
+
+### Estado del repo
+`main` al día con origin (`b974691`, con `[skip netlify]`: sin build). Nada a medio camino.
