@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "vacío = alternativas; --paginacion; --variantes; --radar; --ventana; --palabras; --universo"
+        description: "vacío = alternativas; --paginacion; --variantes; --radar; --ventana; --palabras; --universo; --chilecompra (noticias, sin ticket)"
         required: false
         default: ""
 

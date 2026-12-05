@@ -177,7 +177,44 @@ def paginacion(ticket: str, dias: int = 1, pausa: float = 5) -> None:
           f"{time.monotonic() - t_inicio:.0f} s")
 
 
+def chilecompra() -> None:
+    """05-12-2026: la API de noticias de ChileCompra da 403 desde los runners de GitHub y 200 desde
+    Chile con el mismo User-Agent. Registra código y cabeceras de respuesta por URL y por cabecera."""
+    urls = [
+        "https://www.chilecompra.gob.cl/wp-json/wp/v2/posts?per_page=2&_fields=id,date,link",
+        "https://www.chilecompra.gob.cl/feed/",
+        "https://www.chilecompra.gob.cl/",
+    ]
+    cabeceras = {
+        "radar": {"User-Agent": "RadarLicitaciones-TerceraLetra/1.0 (+https://terceraletra.cl)"},
+        "navegador": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+            "Accept": "application/json,text/html;q=0.9,*/*;q=0.8",
+            "Accept-Language": "es-CL,es;q=0.9",
+        },
+    }
+    for url in urls:
+        for nombre, h in cabeceras.items():
+            t0 = time.time()
+            try:
+                r = requests.get(url, headers=h, timeout=TIMEOUT)
+                extra = {k: v for k, v in r.headers.items()
+                         if k.lower() in ("server", "cf-ray", "x-cache", "x-sucuri-id", "x-sucuri-block", "via")}
+                print(f"{url} [{nombre}] -> {r.status_code} en {time.time() - t0:.1f}s {extra} "
+                      f"{r.text[:160]!r}")
+            except requests.RequestException as e:
+                print(f"{url} [{nombre}] -> error {type(e).__name__}: {e}")
+    try:
+        print("IP de salida:", requests.get("https://api.ipify.org", timeout=TIMEOUT).text)
+    except requests.RequestException as e:
+        print("IP de salida: sin respuesta", e)
+
+
 def main() -> int:
+    if "--chilecompra" in sys.argv:
+        chilecompra()
+        return 0
     ticket = os.getenv("MERCADO_PUBLICO_TOKEN")
     if not ticket:
         print("MERCADO_PUBLICO_TOKEN no configurado")

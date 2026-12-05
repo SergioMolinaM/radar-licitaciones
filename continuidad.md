@@ -730,3 +730,23 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` al día con origin (`b974691`, con `[skip netlify]`: sin build). Nada a medio camino.
+
+## 2026-12-05 (radar, sábado) — ChileCompra noticias: 403 solo desde GitHub; sonda nueva
+
+### Hecho
+- Run 47518854799 (05-12 12:17 UTC, relanzada): Compra Ágil leyó 80 páginas desde 2026-12-04T10:00:46Z (3.822
+  publicadas, 95 con keyword), marca 2026-12-05T12:17:42Z, sin 429; q 19/19 diarios, 21/189 rotativos, 11 con 504.
+  Correo con 736 ítems. Exit 3 por ChileCompra.
+- ChileCompra noticias: el dominio nuevo (`5b6d7e7`) también da 403 desde el runner. Desde este PC (Chile) la API,
+  `/feed/` y la portada dan 200 con el User-Agent del radar y con uno de navegador (CloudFront delante). Causa no
+  verificada: bloqueo por IP u origen del runner.
+- `src/probe_compra_agil.py --chilecompra` (sin ticket): código, tiempo y cabeceras de la API, `/feed/` y portada con
+  dos juegos de cabeceras, más la IP de salida. 68 tests OK; probada en local.
+
+### Pendiente
+- Leer la sonda en Actions. Si el runner da 403 con todo, la fuente necesita otro origen (decide Sergio con las
+  opciones medidas).
+- Lo de la entrada del 31-10 sigue.
+
+### Estado del repo
+`main` con la sonda y esta entrada.
