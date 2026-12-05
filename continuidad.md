@@ -718,3 +718,12 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 ### Estado del repo
 `main`. `privado/` ignorado por `.gitignore`. Sin nombres de personas en este repo: dos comentarios de
 `src/config.py` los tenían (30-oct y 02-11) y se quitaron el 02-11; siguen en el historial de git.
+
+## 2026-12-05 (sesión raíz) — `.gitignore`
+
+### Hecho
+- `.netlify/` (estado local de la CLI de Netlify) pasa al `.gitignore`; el índice de la raíz lo marcaba como trabajo
+  sin respaldar. Nada más cambia.
+
+### Pendiente (técnico)
+- Lo de la entrada del 31-10 sigue.

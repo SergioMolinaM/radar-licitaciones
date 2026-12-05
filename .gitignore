@@ -22,3 +22,6 @@ node_modules/
 /package.json
 *.log
 *.der
+
+# Estado local de la CLI de Netlify
+.netlify/
