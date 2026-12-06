@@ -775,3 +775,15 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main`; este cambio y esta entrada en un commit propio.
+
+## 2026-12-05 (radar, sábado, noche) — sin cambios de código
+
+### Hecho
+- Sesión de ofertas (Ley Karin y GORE Antofagasta); detalle en `privado/continuidad.md`. Sin cambios en `src/` ni en
+  los workflows.
+
+### Pendiente
+- Lo de las entradas anteriores sigue (sonda ChileCompra, sección «Cierra hoy» en el correo del lunes 07-12).
+
+### Estado del repo
+`main` con esta entrada.
