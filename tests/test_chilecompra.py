@@ -196,5 +196,113 @@ class Fetch(unittest.TestCase):
         self.assertFalse(res["ok"])
 
 
+class _SesionRuteada:
+    """API de WordPress con 403 (como desde GitHub) y espejo con el cuerpo dado."""
+
+    def __init__(self, espejo, status_espejo=200):
+        self.espejo, self.status_espejo, self.urls = espejo, status_espejo, []
+
+    def get(self, url, params=None, **kw):
+        self.urls.append(url)
+        if url == cc.API:
+            return _Resp([], status=403)
+        return _Resp(self.espejo, status=self.status_espejo)
+
+
+def _espejo(obtenido, after="2026-10-07T08:00:00", posts=None, completo=True):
+    return {"obtenido_utc": obtenido, "after_chile": after, "paginas": 1, "completo": completo,
+            "posts": list(POSTS.values()) if posts is None else posts}
+
+
+class Espejo(unittest.TestCase):
+    def test_api_403_usa_el_espejo_fresco(self):
+        ses = _SesionRuteada(_espejo("2026-10-17T11:35:00+00:00"))
+        items, res = cc.fetch_avisos_chilecompra(ultima=None, ahora=AHORA, session=ses)
+        self.assertEqual(ses.urls, [cc.API, cc.ESPEJO])
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["via"], "espejo")
+        self.assertEqual(sorted(i["id"] for i in items), ["CC::56913", "CC::56995", "CC::57119"])
+        self.assertEqual(res["ultima"], "2026-10-15T14:57:17")
+        # Sin marca se pide desde 30 días atrás y el espejo cubre 10: se avisa como cobertura parcial.
+        self.assertIn("el espejo no cubre lo publicado entre el 17/09/2026 09:00 y el 07/10/2026 09:00", res["aviso"])
+
+    def test_espejo_cubre_el_tramo_sin_aviso(self):
+        ses = _SesionRuteada(_espejo("2026-10-17T11:35:00+00:00"))
+        _, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertTrue(res["ok"])
+        self.assertIsNone(res["aviso"])
+
+    def test_filtra_por_la_marca(self):
+        ses = _SesionRuteada(_espejo("2026-10-17T11:35:00+00:00"))
+        _, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        # Desde la marca menos 48 h (13-10 10:57 UTC): no todas las notas del fixture entran.
+        self.assertLess(res["leidas"], len(POSTS))
+
+    def test_espejo_viejo_es_fuente_caida(self):
+        ses = _SesionRuteada(_espejo("2026-10-16T09:00:00+00:00"))  # 27 h antes de AHORA
+        items, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertEqual((items, res["ok"], res["ultima"]), ([], False, "2026-10-15T14:57:17"))
+
+    def test_espejo_caido(self):
+        ses = _SesionRuteada({}, status_espejo=404)
+        items, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertEqual((items, res["ok"]), ([], False))
+
+    def test_enlace_ajeno_no_entra(self):
+        malo = dict(POSTS[57119], link="https://evil.example/x")
+        comilla = dict(POSTS[56913], link='https://www.chilecompra.cl/x" onmouseover="y')
+        ses = _SesionRuteada(_espejo("2026-10-17T11:35:00+00:00", posts=[malo, comilla, POSTS[56995]]))
+        items, res = cc.fetch_avisos_chilecompra(ultima=None, ahora=AHORA, session=ses)
+        self.assertEqual(res["leidas"], 1)
+        self.assertEqual([i["id"] for i in items], ["CC::56995"])
+
+    def test_espejo_incompleto_avisa(self):
+        ses = _SesionRuteada(_espejo("2026-10-17T11:35:00+00:00", completo=False))
+        _, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertIn("no alcanzó", res["aviso"])
+
+    def test_espejo_de_ayer_se_usa_con_aviso(self):
+        ses = _SesionRuteada(_espejo("2026-10-16T11:35:00+00:00"))  # 24,4 h: el Lenovo no corrió hoy
+        _, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertTrue(res["ok"])
+        self.assertIn("lo publicado después no se revisó", res["aviso"])
+        self.assertIn("16/10/2026 08:35", res["aviso"])  # hora civil de Chile (UTC-3 en octubre)
+
+    def test_nota_con_fecha_futura_no_mueve_la_marca(self):
+        futura = dict(POSTS[56995], id=1, date_gmt="2099-01-01T00:00:00", date="2098-12-31T21:00:00")
+        ses = _SesionRuteada(_espejo("2026-10-17T11:35:00+00:00", posts=[futura, POSTS[57119]]))
+        items, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertEqual(res["ultima"], "2026-10-15T14:57:17")
+        self.assertNotIn("CC::1", [i["id"] for i in items])
+
+    def test_espejo_con_fecha_futura_es_fuente_caida(self):
+        ses = _SesionRuteada(_espejo("2099-01-01T00:00:00+00:00"))
+        items, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertEqual((items, res["ok"]), ([], False))
+
+    def test_obtenido_sin_zona_se_lee_como_utc(self):
+        ses = _SesionRuteada(_espejo("2026-10-17T11:35:00"))
+        _, res = cc.fetch_avisos_chilecompra(ultima="2026-10-15T14:57:17", ahora=AHORA, session=ses)
+        self.assertTrue(res["ok"])
+
+    def test_avisos_se_acumulan(self):
+        ses = _SesionRuteada(_espejo("2026-10-16T11:35:00+00:00", completo=False))
+        _, res = cc.fetch_avisos_chilecompra(ultima=None, ahora=AHORA, session=ses)
+        for texto in ("lo publicado después", "no cubre lo publicado entre", "no alcanzó"):
+            self.assertIn(texto, res["aviso"])
+
+    def test_api_descarta_enlace_ajeno(self):
+        malo = dict(POSTS[57119], link="https://evil.example/x")
+        ses = _Sesion(_Resp([malo, POSTS[56995]]))
+        items, res = cc.fetch_avisos_chilecompra(ultima=None, ahora=AHORA, session=ses)
+        self.assertEqual((res["via"], res["leidas"]), ("api", 1))
+        self.assertNotIn("CC::57119", [i["id"] for i in items])
+
+    def test_api_ok_no_pide_el_espejo(self):
+        ses = _Sesion(_Resp(list(POSTS.values())))
+        _, res = cc.fetch_avisos_chilecompra(ultima=None, ahora=AHORA, session=ses)
+        self.assertEqual((res["via"], res["aviso"], len(ses.llamadas)), ("api", None, 1))
+
+
 if __name__ == "__main__":
     unittest.main()

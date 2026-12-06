@@ -1,0 +1,10 @@
+[Unit]
+Description=Espejo de ChileCompra antes del correo del Radar (09:00 Chile, L-V)
+
+[Timer]
+OnCalendar=Mon..Fri 08:35 America/Santiago
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

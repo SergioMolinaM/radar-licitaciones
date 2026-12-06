@@ -20,6 +20,7 @@ import logging
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import requests
 
@@ -37,6 +38,18 @@ TIMEOUT = 30
 VENTANA_INICIAL_DIAS = 30  # primera corrida (sin marca en state)
 MARGEN_HORAS = 48  # se relee hacia atrás; los repetidos los saca `seen`
 FUENTE = "ChileCompra: plataforma nueva y consultas al mercado"
+# Espejo que sube el Lenovo a las 08:35 L-V (sandbox/chilecompra_espejo.py), porque desde GitHub la API da 403.
+ESPEJO = "https://raw.githubusercontent.com/SergioMolinaM/radar-chilecompra-datos/main/posts.json"
+ESPEJO_MAX_HORAS = 26  # más viejo: fuente caída (el Lenovo no corrió ayer ni hoy)
+ESPEJO_AVISO_HORAS = 3  # más viejo: se usa y el correo dice de qué hora es (no corrió hoy, o relanzada en la tarde)
+ESPEJO_MAX_BYTES = 5_000_000  # hoy ~60 KB
+MAX_NOTAS = POR_PAGINA * 10
+try:
+    _SANTIAGO = ZoneInfo("America/Santiago")
+except ZoneInfoNotFoundError:  # sin base de zonas no se cae el import del escáner (mismo respaldo que compra_agil)
+    _SANTIAGO = timezone(timedelta(hours=-3))
+# El espejo es un repo aparte que escribe otro equipo: una nota con enlace ajeno no entra al correo.
+LINKS_VALIDOS = ("https://www.chilecompra.gob.cl/", "https://www.chilecompra.cl/")
 CATEGORIA_NORMATIVA = 8
 # Las horas de las notas son de Chile. Se leen como UTC-4 (la más tardía posible del
 # año): con horario de verano un aviso se descarta una hora después de cerrar, nunca antes.
@@ -212,10 +225,108 @@ def post_a_item(post: dict, ahora: datetime):
     }
 
 
+def _bajar_api(http, after: str) -> tuple[list, bool]:
+    posts, pagina, total_paginas = [], 1, 1
+    while pagina <= min(total_paginas, MAX_PAGINAS):
+        try:
+            resp = http.get(API, params={"per_page": POR_PAGINA, "page": pagina, "after": after,
+                                         "orderby": "date", "order": "desc", "_fields": CAMPOS},
+                            headers={"User-Agent": "RadarLicitaciones-TerceraLetra/1.0 (+https://terceraletra.cl)"},
+                            timeout=TIMEOUT)
+            resp.raise_for_status()
+            lote = resp.json()
+            if not isinstance(lote, list):
+                raise ValueError("la respuesta no es una lista")
+            total_paginas = int(resp.headers.get("X-WP-TotalPages", "1") or 1)
+        except Exception as e:  # red, HTTP, JSON
+            logger.warning(f"ChileCompra noticias, página {pagina}: sin respuesta de la API ({e})")
+            return [], False
+        posts.extend(p for p in lote if isinstance(p, dict))
+        pagina += 1
+    if total_paginas > MAX_PAGINAS:
+        logger.warning(f"ChileCompra noticias: {total_paginas} páginas desde {after}; se leyeron {MAX_PAGINAS}")
+    return posts, True
+
+
+def _link_valido(post: dict) -> bool:
+    link = post.get("link")
+    # El correo pone el enlace en un href sin escapar: se rechazan comillas, < > y espacios.
+    return isinstance(link, str) and link.startswith(LINKS_VALIDOS) and not re.search(r"[\"'<>\s]", link)
+
+
+def _hora_chile(t: datetime) -> str:
+    """Para los textos del correo: hora civil de Chile (con horario de verano), no la UTC-4 fija de los cálculos."""
+    return t.astimezone(_SANTIAGO).strftime("%d/%m/%Y %H:%M")
+
+
+def _filtrar(posts: list, desde: datetime | None, ahora: datetime, origen: str) -> list:
+    """Notas con enlace de ChileCompra y fecha entre `desde` y ahora + 1 h. Una fecha futura haría avanzar la marca
+    `cc_ultima` más allá de hoy y la fuente quedaría ciega sin avisar (verificador, 05-12)."""
+    validos = []
+    for p in posts[:MAX_NOTAS]:
+        if not isinstance(p, dict) or not _link_valido(p):
+            logger.warning(f"ChileCompra noticias ({origen}): nota descartada por enlace ajeno ({str(p)[:80]})")
+            continue
+        try:
+            pub = _publicada(p)
+        except Exception:
+            logger.warning(f"ChileCompra noticias ({origen}): nota {p.get('id')} sin fecha legible")
+            continue
+        if pub > ahora + timedelta(hours=1):
+            logger.warning(f"ChileCompra noticias ({origen}): nota {p.get('id')} con fecha futura ({pub}); descartada")
+            continue
+        if desde is None or pub >= desde:
+            validos.append(p)
+    return validos
+
+
+def _bajar_espejo(http, desde: datetime, ahora: datetime) -> tuple[list, bool, list[str]]:
+    """Notas del espejo del Lenovo (sandbox/chilecompra_espejo.py) publicadas desde `desde`.
+    Devuelve (posts, ok, avisos). ok=False si no responde, si es más viejo que ESPEJO_MAX_HORAS o si su fecha es
+    futura: es fuente caída, no un día sin notas. `avisos` (cobertura parcial del correo) si el espejo es de más de
+    ESPEJO_AVISO_HORAS, si no cubre todo el tramo pedido o si quedó incompleto."""
+    try:
+        resp = http.get(ESPEJO, timeout=TIMEOUT)
+        resp.raise_for_status()
+        largo = int(getattr(resp, "headers", {}).get("Content-Length") or 0)
+        if largo > ESPEJO_MAX_BYTES:
+            raise ValueError(f"{largo} bytes")
+        datos = resp.json()
+        obtenido = datetime.fromisoformat(datos["obtenido_utc"])
+        after_espejo = datetime.fromisoformat(datos["after_chile"])
+        if obtenido.tzinfo is None:
+            obtenido = obtenido.replace(tzinfo=timezone.utc)
+        after_espejo = after_espejo.replace(tzinfo=_CHILE) if after_espejo.tzinfo is None else after_espejo
+        posts = datos["posts"]
+        if not isinstance(posts, list):
+            raise ValueError("posts no es una lista")
+    except Exception as e:
+        logger.error(f"ChileCompra noticias: el espejo tampoco respondió ({e})")
+        return [], False, []
+    edad = ahora - obtenido
+    if edad > timedelta(hours=ESPEJO_MAX_HORAS) or edad < timedelta(hours=-1):
+        logger.error(f"ChileCompra noticias: el espejo es del {_hora_chile(obtenido)} (Chile), "
+                     f"{edad.total_seconds() / 3600:.0f} h; se da por caída")
+        return [], False, []
+    avisos = []
+    if edad > timedelta(hours=ESPEJO_AVISO_HORAS):
+        avisos.append(f"ChileCompra: el espejo es del {_hora_chile(obtenido)} (hora de Chile); lo publicado "
+                      "después no se revisó")
+    if after_espejo > desde:
+        avisos.append(f"ChileCompra: el espejo no cubre lo publicado entre el {_hora_chile(desde)} y el "
+                      f"{_hora_chile(after_espejo)} (hora de Chile)")
+    if datos.get("completo") is not True:
+        avisos.append("ChileCompra: el espejo no alcanzó a bajar todas las páginas")
+    validos = _filtrar(posts, desde, ahora, "espejo")
+    logger.info(f"ChileCompra noticias por el espejo del {_hora_chile(obtenido)} (Chile): {len(posts)} notas, "
+                f"{len(validos)} desde la marca")
+    return validos, True, avisos
+
+
 def fetch_avisos_chilecompra(ultima: str | None = None, ahora: datetime | None = None, session=None):
-    """Devuelve (items, resumen). resumen = {ok, leidas, ultima}. ok=False si la API no
-    respondió bien en alguna página: es fuente caída y la marca `ultima` no avanza.
-    Nunca lanza."""
+    """Devuelve (items, resumen). resumen = {ok, leidas, ultima, via, aviso}. Primero la API; si falla
+    (desde GitHub da 403 desde el 03-12-2026), el espejo que sube el Lenovo. ok=False si fallan los dos:
+    es fuente caída y la marca `ultima` no avanza. Nunca lanza."""
     ahora = ahora or datetime.now(timezone.utc)
     http = session or requests
     try:
@@ -228,27 +339,14 @@ def fetch_avisos_chilecompra(ultima: str | None = None, ahora: datetime | None =
     # `after` de WordPress compara con la fecha local del sitio (Chile): se pide en esa hora.
     after = desde.astimezone(_CHILE).replace(tzinfo=None).isoformat(timespec="seconds")
 
-    posts, ok = [], True
-    pagina, total_paginas = 1, 1
-    while pagina <= min(total_paginas, MAX_PAGINAS):
-        try:
-            resp = http.get(API, params={"per_page": POR_PAGINA, "page": pagina, "after": after,
-                                         "orderby": "date", "order": "desc", "_fields": CAMPOS},
-                            headers={"User-Agent": "RadarLicitaciones-TerceraLetra/1.0 (+https://terceraletra.cl)"},
-                            timeout=TIMEOUT)
-            resp.raise_for_status()
-            lote = resp.json()
-            if not isinstance(lote, list):
-                raise ValueError("la respuesta no es una lista")
-            total_paginas = int(resp.headers.get("X-WP-TotalPages", "1") or 1)
-        except Exception as e:  # red, HTTP, JSON: la fuente se informa caída
-            logger.error(f"ChileCompra noticias, página {pagina}: sin respuesta ({e})")
-            ok = False
-            break
-        posts.extend(p for p in lote if isinstance(p, dict))
-        pagina += 1
-    if ok and total_paginas > MAX_PAGINAS:
-        logger.warning(f"ChileCompra noticias: {total_paginas} páginas desde {after}; se leyeron {MAX_PAGINAS}")
+    posts, ok = _bajar_api(http, after)
+    via, avisos = "api", []
+    if ok:
+        posts = _filtrar(posts, None, ahora, "API")
+    else:
+        posts, ok, avisos = _bajar_espejo(http, desde, ahora)
+        via = "espejo"
+    aviso = "; ".join(avisos) or None
 
     items, ultima_nueva = [], ultima
     for p in posts:
@@ -264,4 +362,5 @@ def fetch_avisos_chilecompra(ultima: str | None = None, ahora: datetime | None =
             items.append(item)
     logger.info(f"ChileCompra noticias desde {after}: {len(posts)} leídas, {len(items)} avisos de procesos abiertos"
                 + (f" ({', '.join(i['codigo'] for i in items)})" if items else ""))
-    return items, {"ok": ok, "leidas": len(posts), "ultima": ultima_nueva if ok else ultima}
+    return items, {"ok": ok, "leidas": len(posts), "ultima": ultima_nueva if ok else ultima, "via": via,
+                   "aviso": aviso}

@@ -114,6 +114,8 @@ def run() -> int:
     # Cobertura parcial: va en el aviso del correo, pero no pone la corrida en
     # rojo (con la API lenta pasaría casi todos los días y el rojo dejaría de avisar).
     parciales = []
+    if resumen_cc.get("aviso"):
+        parciales.append(resumen_cc["aviso"])
     if not resumen_ca["listado_ok"] and resumen_ca["listado_desde"]:
         motivo = f" ({resumen_ca['listado_corte']})" if resumen_ca["listado_corte"] else ""
         if resumen_ca["listado_total"] is None:

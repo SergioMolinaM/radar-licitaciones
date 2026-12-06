@@ -1,0 +1,18 @@
+[Unit]
+Description=Espejo de noticias de ChileCompra para el Radar de Licitaciones
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=radar
+Group=radar
+Environment="GIT_SSH_COMMAND=ssh -i /home/radar/.ssh/deploy_chilecompra -o IdentitiesOnly=yes -o UserKnownHostsFile=/home/radar/.ssh/known_hosts -o StrictHostKeyChecking=yes"
+ExecStart=/usr/bin/python3 /opt/radar/chilecompra_espejo.py /home/radar/radar-chilecompra-datos
+TimeoutStartSec=300
+Nice=10
+MemoryMax=300M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/home/radar/radar-chilecompra-datos
+PrivateTmp=yes

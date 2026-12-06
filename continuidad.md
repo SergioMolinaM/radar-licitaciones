@@ -776,6 +776,43 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 ### Estado del repo
 `main`; este cambio y esta entrada en un commit propio.
 
+## 2026-12-05 (radar, sábado, noche 2) — ChileCompra noticias por un espejo en el Lenovo
+
+### Hecho
+- **Decisión (Sergio: «hazlo en el lenovo… para cuidar este compu»; repo nuevo: «hazlo»).**
+  Se eligió un espejo: el Lenovo (usuario de sistema `radar`, con red y sin sudo) corre a las 08:35 L-V
+  (`radar-chilecompra.timer`, America/Santiago, Persistent) `sandbox/chilecompra_espejo.py`, que baja 10 días de notas
+  de la API de WordPress y sube `posts.json` a **SergioMolinaM/radar-chilecompra-datos** (público) con una deploy key
+  de escritura solo para ese repo (id 172244538, generada en el Lenovo; huella de github.com verificada
+  SHA256:+DiY3wvv…). El escáner prueba la API y, si falla, lee el espejo por raw.githubusercontent.
+  Se descartaron un runner propio (repo público: un PR desde un fork puede correr código en la red local) y un token
+  personal en el Lenovo (podría escribir en el código del radar). Se descartó también hacerlo en el PC de Sergio
+  (lo pidió así para cuidar ese equipo).
+  Es mejor para el producto porque la sección de ChileCompra vuelve al correo sin exponer la red local ni el código
+  del radar: lo único que alguien podría alterar con la llave es el JSON, y el escáner solo acepta enlaces de
+  chilecompra.gob.cl/.cl sin comillas, < > ni espacios.
+  Costo, no criterio: cero (repo público, Actions y el Lenovo).
+- `src/sources/chilecompra.py`: `_bajar_api`, `_bajar_espejo`, `_link_valido`; resumen con `via` y `aviso`.
+  Espejo más viejo que 26 h = fuente caída (la marca no avanza). Si el espejo no cubre desde la marca, va como
+  cobertura parcial en el correo (`scanner.py`).
+- Primera corrida del espejo 06-12 01:59 UTC: 10 notas. Prueba local con la API forzada a 403: 5 notas desde
+  01-12, 1 aviso (2239-2-LR26). Suite: 79 OK (8 nuevas en `test_chilecompra.py`).
+- Primer `systemctl start` falló: `Environment=GIT_SSH_COMMAND=…` sin comillas se cortaba en los espacios.
+
+- Verificador: FALLA (espejo de ayer aceptado en silencio; fecha futura de una nota movía `cc_ultima` y dejaba la
+  fuente ciega; `obtenido_utc` sin zona lanzaba) y luego PASA. Correcciones: `_filtrar` (enlace, fecha futura, tope
+  de 500 notas, también en la ruta de la API), aviso si el espejo tiene más de 3 h, `obtenido` futuro = caída, tope de
+  5 MB, horas de los avisos en America/Santiago (con respaldo UTC-3 si falta la base de zonas, como compra_agil).
+  Suite: 85 OK. Script del Lenovo con el mismo sha256 que el del repo (52e0e578…).
+- Sin prueba (comprobado a mano por el verificador): topes de bytes y de notas, y el paso del aviso a `parciales`
+  en `scanner.py`. Los caminos de git del script del espejo se leyeron, no se ejecutaron (un guardia frenó el remoto
+  de prueba).
+
+### Pendiente
+- Lun 07-12: que el timer haya corrido a las 08:35 (`journalctl -u radar-chilecompra`) y que el correo traiga la
+  sección de ChileCompra «por el espejo» en el log.
+- El Lenovo debe quedar enchufado: con batería se suspende y el espejo no corre (el correo lo avisa como caída).
+
 ## 2026-12-05 (radar, sábado, noche) — sin cambios de código
 
 ### Hecho
