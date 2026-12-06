@@ -824,3 +824,16 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada.
+
+## 2026-12-06 (radar, domingo) — sin cambios de código
+
+### Hecho
+- Sesión de ofertas: sin correo nuevo del Radar (domingo); se armó una oferta del triage del 05-12. Detalle en
+  `privado/continuidad.md`. Sin cambios en `src/` ni en los workflows.
+
+### Pendiente
+- Lun 07-12: que el timer del espejo ChileCompra haya corrido a las 08:35 y que el correo traiga la sección «Cierra
+  hoy, servicios» y ChileCompra por el espejo (entradas del 05-12).
+
+### Estado del repo
+`main` con esta entrada. Nada a medio camino.
