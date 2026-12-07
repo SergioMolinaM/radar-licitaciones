@@ -82,6 +82,12 @@ class PostAItem(unittest.TestCase):
         self.assertIn(cc.CATEGORIA_NORMATIVA, POSTS[56931]["categories"])
         self.assertIsNone(cc.post_a_item(POSTS[56931], AHORA))
 
+    def test_prorroga_de_vigencia_de_convenio_no_es_oportunidad(self):
+        # Nota 57742 (04-12-2026): el convenio vigente 2239-19-LR23 se prorroga hasta el 12-05-2027 y el
+        # nuevo 2239-2-LR26 está en evaluación; «hasta el 12 de mayo» es vigencia, no cierre de ofertas.
+        p = json.loads((FIXTURE.parent / "chilecompra-post-57742-2026-12-04.json").read_text(encoding="utf-8"))
+        self.assertIsNone(cc.post_a_item(p, datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)))
+
     def test_compra_coordinada_para_organismos_no_es_oportunidad(self):
         self.assertIsNone(cc.post_a_item(POSTS[56999], AHORA))
 

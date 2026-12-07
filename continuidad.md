@@ -837,3 +837,31 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada. Nada a medio camino.
+
+## 2026-12-07 (radar, lunes) — prórroga de convenio marco ya no llega como proceso abierto; Compra Ágil relanzada
+
+### Hecho
+- Run 47815609823 (07-12 09:00): Compra Ágil 429 a la 1.ª solicitud; correo con 1 ítem. Mercado Público 124 calces,
+  ninguno nuevo; PNUD 9, ninguno nuevo. El espejo de ChileCompra corrió a las 08:36 (Chile) y el radar lo usó (la API
+  sigue en 403): 8 notas, 5 desde la marca. La sección «Cierra hoy, servicios» no apareció porque no había ítems.
+- Run 47823469789 (relanzada a las 09:46): listado de Compra Ágil desde 2026-12-05T10:17:42Z, 19 páginas, 653
+  publicadas, 12 con keyword; q con diarios 16/19 y rotativos 10/189, 429 tras 56 solicitudes; correo con 80 ítems y
+  la sección «Cierra hoy, servicios» con 1 fila más el conteo de 26 de palabra suelta.
+- El único ítem del correo de las 09:00 era falso: la nota 57742 (04-12) anuncia la prórroga de vigencia del convenio
+  2239-19-LR23 hasta el 12-05-2027 y el correo la mostró como «2239-2-LR26, cierre 12/05/2027», un proceso que está en
+  evaluación. `src/sources/chilecompra.py`: `_NO_ES_PROCESO` suma
+  `(extiende|extension|prorroga|amplia)\w*( de)?( su| la| las| los)? vigencia` sobre el título. Test con la nota real
+  (`tests/fixtures/chilecompra-post-57742-2026-12-04.json`). Suite: 86 OK.
+  Es mejor para el producto porque saca del correo un aviso de cierre que no existe; las extensiones de plazo de
+  ofertas siguen entrando (probado con títulos inventados). Riesgo aceptado: un título que junte prórroga y llamado
+  abierto se descartaría; no hay ninguno así en los datos. Costo, no criterio: nada.
+- Verificador: PASA (control con el regex anterior: la nota entraba; con el nuevo, no). Sus variantes en plural y
+  «prórroga de vigencia» se agregaron después y se probaron.
+
+### Pendiente
+- Sigue el patrón del 429 en la corrida de las 09:00 y respuesta en la relanzada de media mañana (también el 05-11 y
+  el 12-11). La propuesta de relanzar sola sigue sin decidir (entrada del 12-11).
+- Lo de las entradas anteriores sigue (cierre de Compra Ágil contra la ficha, escape HTML en `render_html`).
+
+### Estado del repo
+`main` con el cambio de `chilecompra.py`, su test y esta entrada.

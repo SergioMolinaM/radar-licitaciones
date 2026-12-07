@@ -80,7 +80,10 @@ _ES_PROCESO = re.compile(r"licita|ofert|consultas? al mercado|\brfi\b|convenio m
 # Marco» son notas de resultados de procesos ya cerrados.
 _TITULO_INVITA = re.compile(r"ofert|licita|particip|se parte|invita|consultas? al mercado|plazo|extiend|ampli")
 _NO_ES_PROCESO = re.compile(r"adjudic|organismos? (publicos? )?(pueden|deben|a sumarse)|instruye|inscribirse"
-                            r"|cosoc|consejo de la sociedad civil|consulta ciudadana|declaracion jurada")
+                            r"|cosoc|consejo de la sociedad civil|consulta ciudadana|declaracion jurada"
+                            # Prórroga de un convenio vigente: la fecha es de vigencia, no de cierre
+                            # (nota 57742 del 04-12-2026).
+                            r"|(extiende|extension|prorroga|amplia)\w*( de)?( su| la| las| los)? vigencia")
 # Capacitaciones y eventos de ChileCompra; con un ID en la nota es una licitación de ese
 # rubro («licita servicio de capacitación»), que es justo lo que busca TL: no se descarta.
 _ES_EVENTO = re.compile(r"webinar|seminario|\bcursos?\b|taller|capacitaci|masterclass|orientaciones")
