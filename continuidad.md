@@ -865,4 +865,4 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con el cambio de `chilecompra.py`, su test y esta entrada. Tarde: sin cambios de código; sesión de ofertas
-(detalle en `privado/continuidad.md`).
+(detalle en `privado/continuidad.md`). Cierre: sin cambios de código.
