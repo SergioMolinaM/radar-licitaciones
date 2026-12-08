@@ -866,3 +866,21 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 ### Estado del repo
 `main` con el cambio de `chilecompra.py`, su test y esta entrada. Tarde: sin cambios de código; sesión de ofertas
 (detalle en `privado/continuidad.md`). Cierre: sin cambios de código.
+
+## 2026-12-08 (radar, martes) — dos correos en el día; sin cambios de código
+
+### Hecho
+- Run 47961973231 (evento `schedule`, 08-12 01:22 UTC): listado de Compra Ágil desde 2026-12-07T10:46:24Z, 71
+  páginas, 3.461 publicadas, 72 con keyword; correo con 358 ítems (Compra Ágil 65, Mercado Público 7, palabra suelta
+  285, 1 empleo PNUD).
+- Run 48055212805 (09:00 Chile): listado desde 2026-12-07T23:22:32Z, 3 páginas, 35 publicadas, 0 con keyword; correo
+  con 261 ítems, todos de palabra suelta. ChileCompra por el espejo del 08-12 08:36: 5 notas, 3 desde la marca.
+- De los 546 ítems de palabra suelta, «educación superior», «ley rep», «cambio climático» y «convivencia escolar»
+  partidos en palabras trajeron casi todo el ruido (217 en el correo de las 09:00); igual aportaron 5 de las 12
+  candidatas del triage (Tucapel, SERVIU, U. de Chile, Lo Barnechea, Puerto Montt). No se cambió nada.
+
+### Pendiente
+- Lo de las entradas anteriores sigue (429 a las 09:00, cierre de Compra Ágil contra la ficha, escape HTML).
+
+### Estado del repo
+`main` con esta entrada.
