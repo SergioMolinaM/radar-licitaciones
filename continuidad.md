@@ -884,3 +884,19 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada.
+
+## 2026-12-09 (radar, miércoles) — 429 a las 09:00, relanzada con correo completo; sin cambios de código
+
+### Hecho
+- Run 48297093633 (09:00 Chile): la API de Compra Ágil respondió 429 tras 2 solicitudes; correo con 1 ítem.
+- Run 48344580844, relanzada a mano a media mañana: sin 429. Listado de 50 páginas, 2.336 publicadas, 51 con keyword,
+  marca 2026-12-09T16:05:49Z; q diarios 19/19 y rotativos 26/189 con 112 solicitudes; ChileCompra por el espejo de
+  las 08:35: 3 notas, 0 avisos. Correo con 179 ítems a las 16:28 UTC.
+
+### Pendiente
+- Sigue el patrón del 429 a las 09:00 con respuesta en la relanzada (05-11, 12-11, 07-12 y hoy); la propuesta de
+  relanzar sola sigue sin decidir (entrada del 12-11).
+- Lo de las entradas anteriores sigue (cierre de Compra Ágil contra la ficha, escape HTML en `render_html`).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
