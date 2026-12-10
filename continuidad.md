@@ -900,3 +900,17 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-10 (radar, jueves) — correo parcial de 620 ítems; sin cambios de código
+
+### Hecho
+- Correo del 10-12 con 620 ítems (44 de Compra Ágil) y aviso de revisión parcial: el espejo de ChileCompra era del 09-12
+  08:35; los rotativos «gestión» y «servicios» no respondieron, y ocho palabras seguían en pausa. La corrida de las 09:00
+  cortó Compra Ágil por 429. Detalle de las ofertas en `privado/continuidad.md`.
+
+### Pendiente
+- Sigue el patrón del 429 a las 09:00; la propuesta de relanzar sola sigue sin decidir (entrada del 12-11).
+- Lo de las entradas anteriores sigue (cierre de Compra Ágil contra la ficha, escape HTML en `render_html`).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
