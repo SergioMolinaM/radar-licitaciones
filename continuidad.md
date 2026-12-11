@@ -927,5 +927,10 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 - Lo publicado desde las 06:22 (Chile) espera la próxima corrida. Sigue la propuesta de relanzar sola (entrada del 12-11).
 - Lo de las entradas anteriores sigue.
 
+### Tarde (sesión de ofertas)
+- Sin cambios de código. Trabajo de ofertas y triage en `privado/` (repo privado), commit propio. Endpoint de adjuntos de Compra Ágil
+  (`servicios-compra-agil.mercadopublico.cl/v1/adjuntos-compra-agil/listar|descargar`) sigue respondiendo sin sesión; la ficha pública
+  del buscador cargó vacía en 3181-513-COT26 (defecto ya conocido).
+
 ### Estado del repo
 `main` con esta entrada (commit del cierre del 11-12); sin cambios de código.
