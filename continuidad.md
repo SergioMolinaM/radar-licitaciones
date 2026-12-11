@@ -914,3 +914,18 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-11 (radar, viernes) — correo de 433 ítems y 429 a las 09:00; sin cambios de código
+
+### Hecho
+- Run 48720172884 (05:22 UTC): listado de Compra Ágil de 91 páginas, 4.408 publicadas, 88 con keyword, marca 2026-12-11T05:22:35Z;
+  504 en «medios» y «desarrollo»; correo con 433 ítems.
+- Run 48778273001 (09:00 Chile): 429 tras 3 solicitudes; marca 2026-12-11T09:22:35Z; correo con 4 ítems. ChileCompra por el espejo de
+  las 08:35.
+
+### Pendiente
+- Lo publicado desde las 06:22 (Chile) espera la próxima corrida. Sigue la propuesta de relanzar sola (entrada del 12-11).
+- Lo de las entradas anteriores sigue.
+
+### Estado del repo
+`main` con esta entrada (commit del cierre del 11-12); sin cambios de código.
