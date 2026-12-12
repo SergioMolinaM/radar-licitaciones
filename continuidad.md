@@ -946,6 +946,9 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
   y se cierra por seguridad; lo vio un subagente y se repitió en el cierre. Es del arnés, no de este repo.
 - Tarde (sesión «Abre sesión»): sin cambios de código. El mismo error del guardia se repitió (`\udc8d`) con un heredoc de Bash
   con tildes; el cambio pasó a un .py del scratchpad. Trabajo de ofertas en `privado/` y `postulaciones/`.
+- Noche (sesión «Abre sesión», segunda parte): sin cambios de código. Ofertas y foro en `privado/` y `postulaciones/`.
+  Gotcha: Grep (ripgrep) no ve `privado/` ni las carpetas ignoradas de `postulaciones/` cuando busca por carpeta; se
+  busca con la ruta del archivo o con Select-String.
 
 ### Pendiente
 - Lo de las entradas anteriores sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape
