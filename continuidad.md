@@ -934,3 +934,21 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada (commit del cierre del 11-12); sin cambios de código.
+
+## 2026-12-12 (radar, sábado) — correo de 640 ítems; sin cambios de código
+
+### Hecho
+- Run 48934947681 (evento schedule, 12-12 05:12 UTC, 23 min 45 s, success): correo con 640 ítems (92 de Compra Ágil con
+  keyword en el título, 9 de Mercado Público, 539 de palabra suelta) y aviso de revisión parcial: rotativos en pausa
+  (capacitación, datos, diseño, políticas), «evaluación de programa» y «evaluación de políticas» cortados en 250, y
+  noticias de la CNA sin respuesta. Sin cambios en `src/` ni en los workflows. Trabajo de ofertas en `privado/`.
+- `guard-antecedentes` falla con UnicodeEncodeError (surrogate `\udc81`) ante comandos PowerShell con texto no ASCII
+  y se cierra por seguridad; lo vio un subagente y se repitió en el cierre. Es del arnés, no de este repo.
+
+### Pendiente
+- Lo de las entradas anteriores sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape
+  HTML en `render_html`).
+- Arnés: revisar la codificación de `guard-antecedentes.py` (entrada con surrogates).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
