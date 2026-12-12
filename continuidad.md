@@ -949,6 +949,10 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 - Noche (sesión «Abre sesión», segunda parte): sin cambios de código. Ofertas y foro en `privado/` y `postulaciones/`.
   Gotcha: Grep (ripgrep) no ve `privado/` ni las carpetas ignoradas de `postulaciones/` cuando busca por carpeta; se
   busca con la ruta del archivo o con Select-String.
+- Noche (sesión de la oferta de animación): sin cambios en `src/` ni en los workflows. Oferta en `postulaciones/` y
+  notas en `privado/`. Gotcha del arnés: `.antecedentes.json` solo crece y tiene copia en `~/.claude/antecedentes/`; si
+  `leer_bases.py` renumera `_lectura/` al agregar bases, la regla vieja apunta a archivos que no existen y bloquea toda
+  la carpeta hasta que Sergio borra la regla y la copia a mano. Declarar las fuentes después de bajar todas las bases.
 
 ### Pendiente
 - Lo de las entradas anteriores sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape
