@@ -961,3 +961,16 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-13 (radar, domingo, sesión Licitaciones) — sin correo nuevo; sin cambios de código
+
+### Hecho
+- Sin correo del Radar desde el del 12-12 02:36 (ya triado). Sesión de ofertas: Lo Barnechea 2735-1564-COT26 y apoyo a
+  Pucón 2387-499; detalle en `privado/continuidad.md` y en la carpeta de la oferta. Sin cambios en `src/` ni workflows.
+
+### Pendiente
+- Lo de las entradas anteriores sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape
+  HTML en `render_html`).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
