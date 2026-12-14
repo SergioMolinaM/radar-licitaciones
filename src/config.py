@@ -272,6 +272,15 @@ KEYWORDS_INCLUDE_PALABRA = [
     "app",
 ]
 
+# Exclusiones que no aplican cuando la palabra siguiente es una de estas. El convenio marco
+# 2239-2-LR26, cuyo título según las noticias de chilecompra.gob.cl (no cotejado con el campo
+# Nombre de la API) es «Servicios de Desarrollo y Mantención de Software, Servicios
+# Profesionales TI y Cloud Computing», calzaba «mantención de» y cerró el 09-10-2026 sin
+# llegar al correo (14-12-2026).
+EXCLUDE_SALVO_SIGUIENTE = {
+    "mantención de": ["software"],
+}
+
 # Keywords de exclusión: si aparecen, descarta (ruido típico observado).
 # Ajustadas tras auditar 34 matches reales del 22-06-2026.
 KEYWORDS_EXCLUDE = [
@@ -365,6 +374,8 @@ KEYWORDS_EXCLUDE = [
     # botaba «Licencias Claude Pro» y «licencias ChatGPT» (reventa, triage 15-oct).
     "licencias de software",
     "licencia de software",
+    # Reventa de licencias de terceros: no se oferta desde el 01-12-2026 (14-12-2026).
+    "renovación de licencia",
     "licencias software",
     "licencia software",
     "pavimentos",             # «pavimentos participativos» (obra)

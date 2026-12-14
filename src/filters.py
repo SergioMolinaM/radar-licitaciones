@@ -4,7 +4,7 @@ import re
 import unicodedata
 from .config import (
     KEYWORDS_INCLUDE, KEYWORDS_INCLUDE_PALABRA, KEYWORDS_EXCLUDE,
-    KEYWORDS_INCLUDE_EN, KEYWORDS_EXCLUDE_EN,
+    KEYWORDS_INCLUDE_EN, KEYWORDS_EXCLUDE_EN, EXCLUDE_SALVO_SIGUIENTE,
 )
 
 
@@ -50,7 +50,19 @@ _INCLUDE_NORM = [(kw, _normalize(kw)) for kw in KEYWORDS_INCLUDE]
 _EXCLUDE_NORM = [_normalize(kw) for kw in KEYWORDS_EXCLUDE]
 _INCLUDE_RE = [(kw, _patron_inclusion(n)) for kw, n in _INCLUDE_NORM] + \
               [(kw, _patron(_normalize(kw), palabra_completa=True)) for kw in KEYWORDS_INCLUDE_PALABRA]
-_EXCLUDE_RE = [_patron(n) for n in _EXCLUDE_NORM]
+_SALVO = {_normalize(k): [_normalize(s) for s in v] for k, v in EXCLUDE_SALVO_SIGUIENTE.items()}
+
+
+def _patron_exclusion(kw_norm: str) -> re.Pattern:
+    """Como _patron; si la exclusión tiene excepciones, no calza cuando le sigue una de ellas
+    («mantención de» excluye «mantención de ascensores» y no «mantención de software»)."""
+    if kw_norm not in _SALVO:
+        return _patron(kw_norm)
+    salvo = "|".join(re.escape(s) for s in _SALVO[kw_norm])
+    return re.compile(r"(?<![a-z0-9])" + re.escape(kw_norm) + r"(?!\s+(?:" + salvo + r")(?![a-z0-9]))")
+
+
+_EXCLUDE_RE = [_patron_exclusion(n) for n in _EXCLUDE_NORM]
 
 
 def keywords_incluidas(text: str) -> list[str]:

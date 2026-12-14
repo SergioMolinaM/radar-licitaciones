@@ -974,3 +974,30 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-14 (radar, lunes, sesión Licitaciones) — filtro: términos que siempre se avisan
+
+### Hecho
+- Run 49281233530 (09:00): exit 3. Espejo de ChileCompra del 11-12 08:35 (el Lenovo no aparece en la red) y Compra Ágil
+  con 429 tras 9 solicitudes; 0 ítems nuevos, sin correo. Relanzada a las 09:39 (run 49288248840, success): listado desde
+  2026-12-13T07:12:53Z, 13 páginas, 541 publicadas, 9 con keyword; 429 en q tras 31 solicitudes; ChileCompra con 4
+  notas; correo con 23 ítems.
+- Convenio marco 2239-2-LR26 (título según noticias de chilecompra.gob.cl, no cotejado con la API: «Servicios de
+  Desarrollo y Mantención de Software, Servicios Profesionales TI y Cloud Computing») cerró el 09-10 sin llegar al
+  correo: calzaba la exclusión «mantención de». Primer arreglo (`KEYWORDS_SIEMPRE`, términos que saltaban todas las
+  exclusiones): verificador FALLA (licencias, ERP, «ti» como prefijo de «titulados», todo convenio marco). Arreglo final:
+  `EXCLUDE_SALVO_SIGUIENTE` en `src/config.py` y `_patron_exclusion` en `src/filters.py`: «mantención de» no excluye
+  si le sigue «software»; alimenta `_EXCLUDE_RE`, que leen también `audit.py` y `audit_compra_agil.py`. Exclusión nueva
+  «renovación de licencia» (reventa cerrada desde el 01-12). Efecto sobre `data/audit-2026-07-08.csv`: 0 títulos
+  cambian. `tests/test_filters_excepcion_mantencion.py` (3 tests). Suite: 89 OK. Verificador: FALLA (primer arreglo)
+  y PASA del código en la segunda vuelta.
+
+### Pendiente
+- Bajo: «mantención de softwares» sigue excluido; soporte de software de proveedores sin exclusión propia vuelve a pasar
+  («mantención de software clínico»); 0 casos en julio.
+- Lenovo apagado: el espejo de ChileCompra no corre hasta que se encienda.
+- Lo de las entradas anteriores sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape
+  HTML en `render_html`).
+
+### Estado del repo
+`main` con `src/config.py`, `src/filters.py` y el test nuevo sin commit; esta entrada.
