@@ -975,7 +975,7 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
 
-## 2026-12-14 (radar, lunes, sesión Licitaciones) — filtro: términos que siempre se avisan
+## 2026-12-14 (radar, lunes, sesión Licitaciones) — filtro: «mantención de software» deja de excluirse
 
 ### Hecho
 - Run 49281233530 (09:00): exit 3. Espejo de ChileCompra del 11-12 08:35 (el Lenovo no aparece en la red) y Compra Ágil
@@ -1000,4 +1000,4 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
   HTML en `render_html`).
 
 ### Estado del repo
-`main` con `src/config.py`, `src/filters.py` y el test nuevo sin commit; esta entrada.
+`main` con el arreglo del filtro (commit 1a99bd6, en origin) y esta entrada.
