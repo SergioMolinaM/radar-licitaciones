@@ -1006,6 +1006,8 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Hecho
 - Sesión de ofertas, sin tocar `src/`, workflows ni datos del radar. Detalle en `privado/continuidad.md`.
+- Día 15-12: dos correos, 571 ítems (06:58) y 371 (09:17), sin repetidos entre ellos. En el segundo, 369 venían de palabra suelta y casi
+  todos eran bienes. Sin cambios de código. La ficha pública del buscador cargó vacía en varios códigos (defecto conocido).
 
 ### Pendiente
 - Lo de la entrada del 14-12 sigue (exclusión «mantención de softwares», Lenovo apagado, 429 a las 09:00, cierre de
