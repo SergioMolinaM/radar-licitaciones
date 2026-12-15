@@ -1001,3 +1001,15 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con el arreglo del filtro (commit 1a99bd6, en origin) y esta entrada.
+
+## 2026-12-15 (radar, cierre de la sesión de la noche del 14-12) — sin cambios de código
+
+### Hecho
+- Sesión de ofertas, sin tocar `src/`, workflows ni datos del radar. Detalle en `privado/continuidad.md`.
+
+### Pendiente
+- Lo de la entrada del 14-12 sigue (exclusión «mantención de softwares», Lenovo apagado, 429 a las 09:00, cierre de
+  Compra Ágil contra la ficha, escape HTML en `render_html`).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
