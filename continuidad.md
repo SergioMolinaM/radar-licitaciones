@@ -1027,6 +1027,11 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 - La ficha pública del buscador cargó vacía en todos los códigos abiertos. Los adjuntos se leen sin navegador: GET a `listar/<código>` y
   `descargar/<id>` del servicio público de adjuntos, con PyMuPDF en memoria; los escaneados, pasados a imagen.
 
+- Tarde (sesión «Licitaciones»): sin correo nuevo del Radar ni cambios de código. Barrido manual de BuscarLicitacion: 32 términos y 1.335
+  licitaciones. En una pestaña de fondo los temporizadores de Chrome bajan a uno por minuto; esperar `ajaxStop` de jQuery en vez de
+  `setTimeout` bajó 22 términos a menos de 30 segundos. El portal respondió 403 al reabrir adjuntos de una licitación; no se insistió y los bajó
+  una persona. Detalle de negocio en `privado/`.
+
 ### Pendiente
 - Sigue el patrón del 429 a las 09:00 con respuesta en la relanzada; la propuesta de relanzar sola sigue sin decidir (entrada del 12-11).
 - Lo de la entrada del 14-12 sigue (cierre de Compra Ágil contra la ficha, escape HTML en `render_html`, «mantención de softwares»).
