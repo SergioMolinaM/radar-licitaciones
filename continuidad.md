@@ -1015,3 +1015,21 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-16 (radar, miércoles) — 429 a las 09:00, relanzada con éxito; sin cambios de código
+
+### Hecho
+- Run 49727777925 (evento schedule, 05:36 UTC, 23 min): correo con 514 ítems (89 de Compra Ágil con keyword en el título, 6 de Mercado Público y 419
+  de palabra suelta; «datos abiertos» cortado en 250). Espejo de ChileCompra del 15-12 08:35.
+- Run 49791518898 (09:00 Chile): 429 tras 5 solicitudes; el listado sí se leyó completo; correo con 1 ítem. Espejo de ChileCompra del 16-12 08:35.
+- Run 49800719498 (relanzada a las 09:50 Chile): listado con 9 páginas y 402 publicadas, marca 2026-12-16T12:51:23Z; 429 tras 49 solicitudes
+  en la búsqueda por palabra; correo con 25 ítems, ninguno útil.
+- La ficha pública del buscador cargó vacía en todos los códigos abiertos. Los adjuntos se leen sin navegador: GET a `listar/<código>` y
+  `descargar/<id>` del servicio público de adjuntos, con PyMuPDF en memoria; los escaneados, pasados a imagen.
+
+### Pendiente
+- Sigue el patrón del 429 a las 09:00 con respuesta en la relanzada; la propuesta de relanzar sola sigue sin decidir (entrada del 12-11).
+- Lo de la entrada del 14-12 sigue (cierre de Compra Ágil contra la ficha, escape HTML en `render_html`, «mantención de softwares»).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código. Trabajo de ofertas en `privado/`.
