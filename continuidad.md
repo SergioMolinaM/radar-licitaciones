@@ -1038,3 +1038,18 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código. Trabajo de ofertas en `privado/`.
+
+## 2026-12-17 (radar, jueves) — corrida de las 09:00 completa, sin 429; sin cambios de código
+
+### Hecho
+- Run 50047777604 (09:00 Chile, 28 min 37 s, success): listado de Compra Ágil con 74 páginas, 3.556 publicadas y 90 con keyword; marca
+  2026-12-17T12:00:43Z; q con 115 solicitudes, sin 429; diarios 17/19 (504 en «digital» y «audiovisual»), rotativos 10/189. ChileCompra por el
+  espejo de las 08:36: 20 notas, 3 avisos. Correo con 243 ítems.
+- Barrido manual: en BuscarLicitacion el orden vuelve a relevancia en cada búsqueda; hay que fijar «Últimas publicadas» cada vez.
+- La vista `resumen-cotizacion` de Compra Ágil, con sesión, muestra monto y plazo cuando la ficha pública carga vacía.
+
+### Pendiente
+- Lo de la entrada del 16-12 sigue.
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código. Trabajo de ofertas en `privado/`.
