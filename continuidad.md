@@ -1053,3 +1053,20 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código. Trabajo de ofertas en `privado/`.
+
+## 2026-12-18 (radar, viernes, sesión Licitaciones) — sin cambios de código
+
+### Hecho
+- Sesión de ofertas, sin tocar `src/`, workflows ni datos del radar. Detalle en `privado/continuidad.md`.
+- Sandbox Lenovo: contenedor Docker `grist-aysen` (gristlabs/grist 1.7.23, volumen `grist-aysen`, 127.0.0.1:8484) para probar software
+  de una oferta. Grist 1.7 pide clave de arranque en la primera visita: se evita con `GRIST_IN_SERVICE=true`; el ingreso de prueba
+  necesita `GRIST_TEST_LOGIN=1` y se entra por `/o/docs/login`. El túnel SSH desde este PC lo cortó Claude Code por falta de memoria.
+- Un .doc de bases sin conversor se pasó a .docx con LibreOffice en el sandbox (`correr`, sin red) antes de `leer_bases.py`.
+- `guard-antecedentes` volvió a fallar con UnicodeEncodeError (surrogate) ante un here-string de PowerShell con tildes; se usó Edit.
+
+### Pendiente
+- Lo de la entrada del 16-12 sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML en `render_html`).
+- Bajar el contenedor `grist-aysen` cuando termine la oferta que lo usa.
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código. Trabajo de ofertas en `privado/`.
