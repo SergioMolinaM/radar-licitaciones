@@ -1070,3 +1070,35 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código. Trabajo de ofertas en `privado/`.
+
+## 2026-12-18 (radar, viernes, sesión «Revisa radar») — 429 a las 09:00, relanzada; sin cambios de código
+
+### Hecho
+- Run 50290807481 (09:00 Chile): Compra Ágil con 429 tras 2 solicitudes; correo con 8 ítems. ChileCompra por el espejo de las 08:35
+  (13 notas, 3 avisos). Run 50305637886 (relanzada a las 10:31): listado de 70 páginas, 3.374 publicadas, 92 con keyword, marca
+  2026-12-18T13:32:10Z; q 18/19 diarios (504 en «audiovisual») y 10/189 rotativos con 116 solicitudes, sin 429; correo con 314 ítems.
+- Bases de Licitaciones Beta (formato LP126/LR126): la ficha clásica dice «No Tiene los Permiso suficientes»; se bajan con sesión
+  desde el escritorio → «Licitaciones Beta» (core.pg.mercadopublico.cl) → buscador → «Revisar detalle» → un clic por adjunto.
+- Sandbox 2 (segundo equipo de Sergio, Windows 10 con Ubuntu en WSL2, 192.168.100.12, SSH con llave): GeoNode 5.1.1 en Docker
+  para la maqueta de una oferta. Detalle en la memoria `sandbox-2-windows-wsl`. Claude Code cortó un túnel SSH de este PC por
+  falta de memoria.
+- mindicador.cl no respondió (timeout) para el euro; open.er-api.com sí.
+
+### Pendiente
+- Lo de la entrada del 16-12 sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código. Trabajo de ofertas en `privado/` y `postulaciones/`.
+
+## 2026-12-20 (radar, domingo) — cierre de la sesión «Revisa radar» del 18-12; sin cambios de código
+
+### Hecho
+- Cierre formal: continuidades, ESTADO (fila y vencimiento del 21-12 15:00 de 1404452-86-COT26) y push. Detalle de la oferta en
+  `postulaciones/parque-cordillera-1404452-86-geoportal/continuidad.md` y en `privado/continuidad.md`.
+
+### Pendiente
+- Lo de la entrada del 16-12 sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+- Sandbox 2 con GeoNode corriendo (maqueta de 1404452-86): apagar los contenedores cuando se resuelva esa compra.
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
