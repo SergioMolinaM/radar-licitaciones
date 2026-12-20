@@ -1102,3 +1102,20 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-20 (radar, domingo, sesión «licitaciones») — ofertas y triage; sin cambios de código
+
+### Hecho
+- Trabajo de ofertas y triage fuera del radar, registrado en `privado/continuidad.md`. Sin cambios en `src/` ni en los workflows.
+- Adjuntos de una licitación (no Compra Ágil) en Chrome: el iframe `/AddAttachment?enc=…` de `WizAttachment.aspx` no acepta
+  `file_upload` directo ni un envío por JS desde la URL del iframe abierta sola («Hubo un error en la subida del archivo»). Funciona
+  un `<input type=file>` puente en la página del asistente, `file_upload` a ese puente, copiar el File al input del iframe con
+  DataTransfer y clic real en la flecha verde. `file_upload` solo acepta archivos del scratchpad de la sesión, no de Descargas.
+- Sandbox 2 (192.168.100.12) dejó de responder a SSH un rato y volvió solo; causa no verificada (probable Wi-Fi).
+
+### Pendiente
+- Lo de la entrada del 16-12 sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+- Sandbox 1: bajar el contenedor `grist-aysen` cuando se resuelva esa licitación. Sandbox 2: GeoNode encendido hasta el lunes 21-12.
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
