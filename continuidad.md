@@ -1119,3 +1119,30 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-21 (radar, lunes, sesión «Licitaciones») — 429 y relanzada; sin cambios de código
+
+### Hecho
+- Corrida de las 09:00 (run 50795834861): 429 de Compra Ágil tras 10 solicitudes; correo de 18 ítems. Relanzada a las 09:40 con
+  `gh workflow run scanner.yml` (run 50802643200): 45 páginas, 1.873 publicadas, 42 con palabra clave; 429 en la búsqueda `q` tras
+  90 solicitudes; correo de 95 ítems a las 13:00 UTC. Sin cambios en `src/` ni en los workflows.
+- Mercado Público: `ViewAttachment.aspx` ahora pasa por reCAPTCHA Enterprise y redirige a `ViewAttachmentLC.aspx`; un GET desde
+  script no lista adjuntos. Desde Chrome sí: POST del formulario con `DWNL$grdId$ctlNN$search.x/.y` por `fetch`. Chrome deja una
+  sola descarga automática por pestaña; para varios adjuntos se arma un zip en la página (JSZip) y se baja una vez. Un `fetch` desde
+  la página a un servidor en 127.0.0.1 falla («Failed to fetch»).
+- Foro de licitaciones: `#imgPreguntasLicitacion` lleva el `href` a `PublicView.aspx`; la fecha de «Publicación de respuestas» se
+  lee ahí y puede diferir de lo anotado (un caso del 21-12: respuestas el 21-12 y no el 18-12).
+- Actas de adjudicación: `#imgAdjudicacion` tiene `href` a `PreviewAwardAct.aspx`; los anexos (informe de la comisión) bajan con el
+  mismo POST por fila.
+- BEO del BID: la ficha PDF de cada proceso está detrás de un desafío de Cloudflare; un script recibe la página de desafío, Chrome
+  la descarga a Descargas sin intervención.
+- Consulta al mercado de ChileCompra: la página carga con JS; el adjunto se baja por XHR desde
+  `servicios-consultas-prd.mercadopublico.cl/v1/consulta-mercado/descargar/<GUID>`.
+- Sandbox 2: contenedores de GeoNode detenidos con `docker compose stop` (volúmenes intactos).
+
+### Pendiente
+- Lo de la entrada del 16-12 sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+- Sandbox 1: bajar `grist-aysen` cuando se resuelva esa licitación.
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
