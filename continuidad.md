@@ -1146,3 +1146,23 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-21 (radar, lunes, noche, sesión «Licitaciones») — armado de una oferta; sin cambios de código
+
+### Hecho
+- Sin cambios en `src/` ni en los workflows. Trabajo de ofertas en `postulaciones/` y `privado/`.
+- Foro de licitaciones en Chrome: la URL de `PublicView.aspx` viene en base64 dentro del HTML de la ficha y el extensor la oculta;
+  se navega con `location.href` desde JS sin mostrarla.
+- Formularios .docx de bases municipales: Word (COM, `SaveAs` formato 17) convierte a PDF; la plantilla puede traer celdas con
+  texto blanco y párrafos de relleno que dejan hojas vacías; los saltos de sección «página siguiente» propios no se duplican.
+- Redacción con PyMuPDF: angostar el rectángulo de `search_for` (las letras vecinas que tocan el borde también se borran); para un
+  dato dentro de una imagen, `apply_redactions(images=PDF_REDACT_IMAGE_PIXELS)` sobre la zona.
+- guard-bases-leidas: escribir un archivo nuevo en `<oferta>/bases/` (p. ej. la transcripción del foro) obliga a releer todas las
+  partes e imágenes de esas bases antes de escribir otro archivo en la carpeta.
+
+### Pendiente
+- Lo de la entrada del 16-12 sigue (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+- Sandbox 1: bajar `grist-aysen` cuando se resuelva esa licitación. Sandbox 2: GeoNode detenido (volúmenes intactos).
+
+### Estado del repo
+`main` con esta entrada; sin cambios de código.
