@@ -1166,3 +1166,18 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 `main` con esta entrada; sin cambios de código.
+
+## 2026-12-22 (martes, sesión «revisa radar») — sin cambios de código
+
+### Hecho
+- Corrida de las 09:00 con 429; relanzada a las 17:20 (run 51160360045), correo a las 17:30, también con 429.
+- Maquetas en el sandbox: el ambiente temporal se levantó, se capturó y se bajó el mismo día; puertos libres.
+- Formularios de Compra Ágil: `form_input` y el primer `file_upload` sueltos, para que los guardias revisen; el resto en `browser_batch`, un archivo por
+  paso con 4 s de espera. 22 adjuntos sin duplicados.
+- `guard-antecedentes.py` revienta con UnicodeEncodeError cuando el comando de Bash trae una «A» mayúscula con tilde (byte 0x81, sin equivalente en cp1252) y falla cerrado.
+
+### Pendiente
+1. Leer la entrada estándar de `guard-antecedentes.py` como UTF-8 (`sys.stdin.buffer`), con su caso en el arnés. Lo decide Sergio: es un hook global.
+
+### Estado del repo
+- `main`, solo este archivo.
