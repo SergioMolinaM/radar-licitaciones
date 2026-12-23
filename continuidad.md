@@ -1174,6 +1174,8 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 - Maquetas en el sandbox: el ambiente temporal se levantó, se capturó y se bajó el mismo día; puertos libres.
 - Formularios de Compra Ágil: `form_input` y el primer `file_upload` sueltos, para que los guardias revisen; el resto en `browser_batch`, un archivo por
   paso con 4 s de espera. 22 adjuntos sin duplicados.
+- Cierre de la noche: triages del día escritos en `privado/`; el push de `privado` funciona de nuevo. Editar y hacer commit va en un comando y el push en
+  otro: `guard-push-continuidad` revisa antes de ejecutar y no ve lo que el mismo comando va a guardar.
 - `guard-antecedentes.py` revienta con UnicodeEncodeError cuando el comando de Bash trae una «A» mayúscula con tilde (byte 0x81, sin equivalente en cp1252) y falla cerrado.
 
 ### Pendiente
