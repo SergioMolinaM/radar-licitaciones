@@ -1183,3 +1183,18 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-24 (jueves, cierre de la sesión del 23-12) — sin cambios de código
+
+### Hecho
+- Sin cambios en `src/` ni en los workflows. Trabajo de ofertas en `postulaciones/` y `privado/`.
+- Ficha de proveedor de Mercado Público: `proveedor.mercadopublico.cl/ficha/<RUT>` muestra habilidad, acreditación y comportamiento. `todolicitaciones.cl/proveedor/<RUT>`
+  sirve de contraste para adjudicaciones.
+- `file_upload` en lote suma un máximo de 10,4 MB; una pestaña dormida cambia de tabId.
+
+### Pendiente
+1. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+2. Entrada estándar de `guard-antecedentes.py` como UTF-8: decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo.
