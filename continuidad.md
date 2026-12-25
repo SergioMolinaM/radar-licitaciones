@@ -1198,3 +1198,20 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-25 (viernes, cierre de la sesión del 24-12) — sin cambios de código
+
+### Hecho
+- Sin cambios en `src/` ni en los workflows. Trabajo de ofertas en `privado/` y `postulaciones/`.
+- Corrida del 24-12 con 429, relanzada. Adjuntos de licitaciones: iframe del mismo origen desde el `onclick` de `#imgAdjuntos`, un POST por fila y descarga por blob; varias seguidas quedan en Descargas
+  como `.tmp`, completas.
+- Foro: `#imgPreguntasLicitacion` trae la dirección en el `href`; se navega con `location.href`.
+- OCR y extracción de bases en las dos sandboxes. Copias por borrar cuando ya no se usen: `/var/tmp/radar1224` y `/home/aislado/salida/radar1224` (sandbox 1); `/root/r1224` y `radar1224-out` (sandbox 2).
+- Control nuevo antes de informar requisitos: `~/.claude/scripts/exigencias.py <bases.txt>`; lo exige la skill de licitaciones, sección 2.
+
+### Pendiente
+1. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+2. Entrada estándar de `guard-antecedentes.py` como UTF-8: decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo.
