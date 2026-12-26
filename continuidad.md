@@ -1228,3 +1228,17 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-26 (cierre de la sesion «revisa radar») — sin cambios de codigo
+
+### Hecho
+- Corrida manual del Radar correcta (run 51948661858). Sin cambios en `src/` ni en los workflows.
+- Buscador publico de Compra Agil: el parametro `page_number` de la direccion no sirve para saltar de pagina (vuelve a la 1); las paginas 2 en adelante se abren con el boton. Distingue tildes: sin tilde dio 0 resultados y con tilde, 1.
+- Escritorio de proveedor: el aviso de respuestas en foros abre el buscador general y no lista cuales son. El foro se lee en la ficha publica, con el boton de preguntas, que abre un marco con el texto.
+
+### Pendiente
+1. Lo de la entrada anterior.
+2. `guard-antecedentes.py`: volvio a fallar con acentos dentro del comando (tercera vez). Decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo.
