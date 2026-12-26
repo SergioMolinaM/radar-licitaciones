@@ -1215,3 +1215,16 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-26 (sábado, cierre de la sesión «Licitaciones» iniciada el 25-12) — sin cambios de código
+
+### Hecho
+- Sin cambios en `src/` ni en los workflows. Trabajo de ofertas en `privado/` y `postulaciones/`.
+- Adjuntos de Compra Ágil sin navegador: `GET servicios-compra-agil.mercadopublico.cl/v1/adjuntos-compra-agil/listar/<código>` y `/descargar/<id>`.
+
+### Pendiente
+1. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+2. Entrada estándar de `guard-antecedentes.py` como UTF-8: decide Sergio. El 26-12 falló dos veces con textos en español dentro del comando (`surrogates not allowed`).
+
+### Estado del repo
+- `main`, solo este archivo.
