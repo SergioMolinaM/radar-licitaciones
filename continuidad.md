@@ -1242,3 +1242,14 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-27 — sesión «revisa radar»; sin cambios de código
+
+### Hecho
+- Sin cambios en `src/`, workflows ni configuración. El trabajo del día quedó en el repo privado.
+
+### Pendiente
+1. `guard-antecedentes.py` volvió a fallar con acentos dentro del comando (UnicodeEncodeError, cuarta vez). Decide Sergio si se arregla.
+
+### Estado del repo
+- `main`, solo este archivo.
