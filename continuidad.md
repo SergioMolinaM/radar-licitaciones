@@ -1253,3 +1253,18 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-28 (lunes) — 429 a las 09:00, relanzada; sin cambios de código
+
+### Hecho
+- Run 52290418732 (09:00 Chile): Compra Ágil con 429 tras 1 solicitud, 0 ítems nuevos, exit 3. Run 52341194152 (relanzada, 20 min): correo con 118 ítems; HTTP 504 en varias palabras rotativas y en «audiovisual».
+- La ficha pública del buscador cargó vacía; `resumen-cotizacion/<código>`, con sesión, muestra estado y número de cotizaciones.
+- Actas de adjudicación: `#imgAdjudicacion` es un INPUT y la dirección va en su atributo `href`, no en la propiedad; los anexos bajan con un POST por fila.
+- Bolsa Nacional de Empleo: «Ver respuestas» muestra las preguntas del aviso; la página se congela con scripts largos y los clics reales funcionan a ratos.
+
+### Pendiente
+1. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+2. `guard-antecedentes.py` y los acentos dentro del comando: decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo.
