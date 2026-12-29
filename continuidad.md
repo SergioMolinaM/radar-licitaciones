@@ -1268,3 +1268,19 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-29 (martes, sesión «revisa radar») — 429 en dos corridas, tercera en marcha; sin cambios de código
+
+### Hecho
+- Run 52515960861 (09:00 Chile): Compra Ágil con 429 tras 5 solicitudes; correo con 10 ítems. Run 52535383865 (relanzada a las 10:54): 32 páginas, 1.500 publicadas, 35 con palabra clave, 429 tras 33 solicitudes, marca 2026-12-29T08:52:23Z; correo con 19 ítems.
+- Run 52538707014 (relanzada cerca de las 11:13): en marcha al escribir esta entrada.
+- Bases escaneadas: Tesseract está instalado en este equipo (`C:\Program Files\Tesseract-OCR`), solo con inglés; sirve para ubicar cláusulas, con errores de tildes.
+- Historial de una licitación: `#imgHistorial` trae la dirección en el atributo `href`. Chrome cambia el tabId de las pestañas dormidas.
+
+### Pendiente
+1. Leer el correo de la run 52538707014.
+2. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+3. `guard-antecedentes.py` y los acentos dentro del comando: decide Sergio. Volvió a fallar hoy.
+
+### Estado del repo
+- `main`, solo este archivo, sin commit. Local detrás de origin por el estado automático: `git pull` antes del push.
