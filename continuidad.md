@@ -1284,3 +1284,17 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo, commiteado en el cierre del 29-12. Segundo cierre del día (sesión «Licitaciones», noche): sin cambios de código.
+
+## 2026-12-30 (miércoles, sesión «revisa el radar») — 429 en las dos corridas; sin cambios de código
+
+### Hecho
+- Run 52745487000 (09:00 Chile): 429, correo con 27 ítems. Run 52777725746 (relanzada a las 12:11): 429 otra vez, correo con 23 ítems.
+- Quedó sin leer lo publicado entre las 09:13 y las 12:11, y lo que solo calza con 19 de las palabras clave.
+
+### Pendiente
+1. Relanzar el workflow y leer lo que quedó cortado.
+2. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+3. `guard-antecedentes.py` y los acentos dentro del comando: decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo.
