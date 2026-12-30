@@ -1283,4 +1283,4 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 2. `guard-antecedentes.py` y los acentos dentro del comando: decide Sergio. Volvió a fallar hoy.
 
 ### Estado del repo
-- `main`, solo este archivo, commiteado en el cierre del 29-12.
+- `main`, solo este archivo, commiteado en el cierre del 29-12. Segundo cierre del día (sesión «Licitaciones», noche): sin cambios de código.
