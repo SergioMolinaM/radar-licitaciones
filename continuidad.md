@@ -1298,3 +1298,18 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2026-12-31 (jueves, sesión «licitaciones») — listado completo en la relanzada; sin cambios de código
+
+### Hecho
+- Run 52960710345 (09:00 Chile): cortada por 429. Run 52971756881 (relanzada a las 10:18, 18 min, success): listado completo desde el 30-12 a las 07:13, sin 429; correo con 175 ítems.
+- Sin cambios en `src/` ni en los workflows. El trabajo del día está en el repo privado.
+- PDF con Chromium: una portada a página completa con `@page :first` sin margen hace que el navegador reduzca todo el documento a un 72 %. Se imprime aparte y se inserta.
+- Playwright y la política de contenido: `wait_for_function` con texto usa `eval` y la política lo bloquea; se espera con `evaluate` en un ciclo.
+
+### Pendiente
+1. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+2. `guard-antecedentes.py` y los acentos dentro del comando: decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo, commit del 31-12 en la noche.
