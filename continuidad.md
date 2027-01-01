@@ -1313,3 +1313,17 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo, commit del 31-12 en la noche.
+
+## 2027-01-01 (viernes, feriado) — corrida de las 09:00 completa, sin 429; sin cambios de código
+
+### Hecho
+- Run 53135399315 (09:00 Chile, 16 min, success): listado de Compra Ágil desde el 31-12 a las 08:18, 11 páginas, 356 publicadas, 11 con palabra clave; 54 solicitudes, sin 429; 504 en 12 búsquedas. Correo con 25 ítems y reporte semanal.
+- Adjuntos de licitaciones en Chrome: un zip por pestaña, armado con JSZip, funcionó en cinco procesos.
+- El Radar no cubre «Licitaciones Beta» ni las sugerencias del portal: exigen sesión iniciada.
+
+### Pendiente
+1. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+2. `guard-antecedentes.py` volvió a fallar con mayúsculas con tilde dentro del comando. Decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo.
