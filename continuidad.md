@@ -1327,3 +1327,16 @@ Nada a medio camino. 64 tests OK. SDK `anthropic` 2.4.0 instalado en el PC (solo
 
 ### Estado del repo
 - `main`, solo este archivo.
+
+## 2027-01-02 (sábado, sesión «Licitaciones») — corrida manual completa, sin 429; sin cambios de código
+
+### Hecho
+- Run 53301587119 (manual, 10:07 Chile, 16 min, success): listado de Compra Ágil desde el 01-01 a las 07:00, 5 páginas, 7 publicadas, 0 con palabra clave; 76 solicitudes, sin 429; 504 en 12 búsquedas. Correo con 144 ítems, todos de palabra suelta. Espejo de ChileCompra del 01-01 a las 08:35.
+- Adjuntos de Compra Ágil: 16 códigos bajados con un GET de Python, sin navegador ni sesión. El trabajo del día está en el repo privado.
+
+### Pendiente
+1. Lo de la entrada del 16-12 (429 a las 09:00 y relanzar sola, cierre de Compra Ágil contra la ficha, escape HTML).
+2. `guard-antecedentes.py`: falló otra vez con mayúsculas con tilde, y un comando que nombra solo la raíz de `postulaciones` le exige las fuentes de una oferta ajena. Decide Sergio.
+
+### Estado del repo
+- `main`, solo este archivo.
